@@ -1,0 +1,392 @@
+:root {
+  --sfondo: #f5f6f8;
+  --pannello: #ffffff;
+  --testo: #1d2330;
+  --testo-tenue: #5b6475;
+  --bordo: #d6dae1;
+  --accento: #c8102e;
+  --mezzo: #1f5fbf;
+  --piedi: #5b6475;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--sfondo);
+  color: var(--testo);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--accento);
+  color: #ffffff;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/* Informazione per la demo, in fondo al menu a sinistra. */
+#orologio {
+  margin: 24px 0 0;
+  color: var(--testo-tenue);
+  font-size: 0.8rem;
+}
+
+/* Avviso sulla mappa, sotto il menu dell'utente: non blocca la pagina. */
+.avviso-mappa {
+  position: fixed;
+  top: 56px;
+  right: 16px;
+  z-index: 1100;
+  max-width: 360px;
+}
+
+.avviso-mappa[hidden], .dettaglio-avviso[hidden], .etichetta-avviso[hidden] {
+  display: none;
+}
+
+.etichetta-avviso {
+  width: auto;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  font-size: 0.9rem;
+}
+
+.dettaglio-avviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--accento);
+  border-radius: 4px;
+  background: var(--pannello);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.dettaglio-avviso p {
+  margin: 0;
+}
+
+.dettaglio-avviso button {
+  /* Abbastanza grande da toccare con un dito sul telefono. */
+  width: auto;
+  min-width: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 10px;
+  background: none;
+  color: var(--testo);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+#pannello {
+  width: 360px;
+  padding: 16px;
+  overflow-y: auto;
+  background: var(--pannello);
+  border-right: 1px solid var(--bordo);
+}
+
+#mappa {
+  flex: 1;
+}
+
+label {
+  display: block;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+input[type="text"], input[type="time"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid var(--bordo);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.suggerimenti {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--bordo);
+  border-top: none;
+  /* Con tanti risultati l'elenco scorre invece di allungare il pannello. */
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.suggerimenti:empty {
+  display: none;
+}
+
+.suggerimenti li {
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.suggerimenti li:hover {
+  background: var(--sfondo);
+}
+
+fieldset {
+  margin-top: 12px;
+  border: 1px solid var(--bordo);
+  border-radius: 4px;
+}
+
+fieldset label {
+  font-weight: normal;
+}
+
+button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background: var(--accento);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+#risultato, #partenze {
+  margin-top: 16px;
+}
+
+.riepilogo {
+  font-weight: 600;
+}
+
+.tratto {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--bordo);
+}
+
+.tratto .dettaglio {
+  color: var(--testo-tenue);
+  font-size: 0.9rem;
+}
+
+.linea {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--mezzo);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.fermata-cliccabile {
+  color: var(--mezzo);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.avviso {
+  color: var(--accento);
+}
+
+#menu-utente {
+  position: relative;
+  margin-left: auto;
+}
+
+#pulsante-utente {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.icona-utente {
+  width: 22px;
+  height: 22px;
+  fill: #ffffff;
+}
+
+/* L'elenco si apre sotto l'icona, sopra la mappa e sopra l'avviso dell'ascensore. */
+#elenco-utenti {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1200;
+  min-width: 240px;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  border: 1px solid var(--bordo);
+  border-radius: 4px;
+  background: var(--pannello);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+#elenco-utenti[hidden] {
+  display: none;
+}
+
+#elenco-utenti button {
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 0;
+  background: none;
+  color: var(--testo);
+  text-align: left;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+#elenco-utenti button:hover {
+  background: var(--sfondo);
+}
+
+/* L'utente attuale si riconosce subito nell'elenco. */
+#elenco-utenti button[aria-current="true"] {
+  font-weight: 600;
+  border-left: 4px solid var(--accento);
+}
+
+select, textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid var(--bordo);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+/* Dimensione fissa: niente angolo da trascinare; la barra compare solo se il testo non ci sta. */
+#testo-segnalazione {
+  resize: none;
+  overflow-y: auto;
+}
+
+#segnalazioni {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 2px solid var(--bordo);
+}
+
+#segnalazioni h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+#segnalazioni h3 {
+  margin: 16px 0 4px;
+  font-size: 1rem;
+}
+
+.segnalazione {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--bordo);
+  font-size: 0.9rem;
+}
+
+.segnalazione button {
+  width: auto;
+  margin: 4px 4px 0 0;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+}
+
+.stato {
+  font-weight: 600;
+}
+
+#campo-fine[hidden] {
+  display: none;
+}
+
+.segnalazione input[type="time"] {
+  width: auto;
+  padding: 2px 4px;
+  font-size: 0.9rem;
+}
+
+#spiegazione:empty, #lettura-ai:empty {
+  display: none;
+}
+
+#spiegazione {
+  margin: 16px 0 0;
+  padding: 8px;
+  border-left: 4px solid var(--mezzo);
+  background: var(--sfondo);
+}
+
+#lettura-ai {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.indizi {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  color: var(--testo-tenue);
+  font-size: 0.85rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+td, th {
+  text-align: left;
+  padding: 4px;
+  border-bottom: 1px solid var(--bordo);
+}
+
+@media (max-width: 700px) {
+  main {
+    flex-direction: column-reverse;
+  }
+
+  #pannello {
+    width: 100%;
+    border-right: none;
+  }
+
+  #mappa {
+    min-height: 45vh;
+  }
+}

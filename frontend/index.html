@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EasyWay Torino</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/static/stile.css">
+</head>
+<body>
+  <header>
+    <h1>EasyWay</h1>
+    <!-- Menu dell'utente: l'icona apre l'elenco degli utenti di prova. -->
+    <div id="menu-utente">
+      <button id="pulsante-utente" type="button" aria-expanded="false" aria-controls="elenco-utenti"
+              title="Cambia utente">
+        <svg class="icona-utente" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"></path>
+        </svg>
+        <span id="nome-utente-scelto">Caricamento...</span>
+      </button>
+      <ul id="elenco-utenti" hidden></ul>
+    </div>
+  </header>
+
+  <!-- Avviso sulla mappa: parte piccolo, si apre con un clic e si richiude con la x. -->
+  <div id="avviso-ascensore" class="avviso-mappa" aria-live="polite" hidden>
+    <button id="apri-avviso-ascensore" class="etichetta-avviso" type="button" aria-expanded="false"
+            aria-controls="dettaglio-avviso-ascensore">Avviso ascensore</button>
+    <div id="dettaglio-avviso-ascensore" class="dettaglio-avviso" hidden>
+      <p id="testo-avviso-ascensore"></p>
+      <button id="chiudi-avviso-ascensore" type="button" aria-label="Chiudi l'avviso">&times;</button>
+    </div>
+  </div>
+
+  <main>
+    <section id="pannello">
+      <label for="partenza">Partenza</label>
+      <input id="partenza" type="text" placeholder="Scrivi il nome della fermata" autocomplete="off">
+      <ul id="suggerimenti-partenza" class="suggerimenti"></ul>
+
+      <label for="arrivo">Arrivo</label>
+      <input id="arrivo" type="text" placeholder="Scrivi il nome della fermata" autocomplete="off">
+      <ul id="suggerimenti-arrivo" class="suggerimenti"></ul>
+
+      <fieldset>
+        <legend>Criteri</legend>
+        <label><input id="meno-cambi" type="checkbox"> Meno cambi</label>
+        <label><input id="accessibile" type="checkbox"> Accessibile</label>
+      </fieldset>
+
+      <button id="calcola" type="button" disabled>Calcola il percorso</button>
+
+      <p id="spiegazione"></p>
+      <div id="risultato"></div>
+      <div id="partenze"></div>
+
+      <section id="segnalazioni">
+        <h2>Segnala un problema</h2>
+        <label for="testo-segnalazione">Descrivi cosa succede (obbligatorio con il caso "altro")</label>
+        <textarea id="testo-segnalazione" rows="3" placeholder="Per esempio: il tram 4 è fermo in corso Giulio Cesare"></textarea>
+        <button id="leggi-segnalazione" type="button">Compila il modulo con l'AI</button>
+        <div id="lettura-ai"></div>
+        <label for="caso">Caso</label>
+        <select id="caso"></select>
+        <p id="durata-prevista" class="dettaglio"></p>
+        <div id="campo-fine" hidden>
+          <label for="fine-segnalazione">Attiva fino alle</label>
+          <input id="fine-segnalazione" type="time">
+        </div>
+        <label for="linea">Linea</label>
+        <select id="linea"><option value="">Nessuna</option></select>
+        <label for="segnalata">Fermata</label>
+        <input id="segnalata" type="text" placeholder="Scrivi il nome della fermata" autocomplete="off">
+        <ul id="suggerimenti-segnalata" class="suggerimenti"></ul>
+        <button id="invia-segnalazione" type="button">Invia la segnalazione</button>
+        <p id="esito-segnalazione"></p>
+        <h3>Segnalazioni attive e da validare</h3>
+        <div id="elenco-segnalazioni"></div>
+      </section>
+
+      <p id="orologio">Caricamento...</p>
+    </section>
+
+    <div id="mappa"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
