@@ -1,0 +1,17 @@
+Creare un'ambiente virtuale e attivarlo: 
+- py -3.12 venv .venv
+- .venv\Scripts\activate
+
+Dalla cartella del progetto, nel venv del progetto.
+- pip install -r requirements.txt
+
+Successivamente eseguire i seguenti file .py:
+python dati_gtfs.py
+python dati_realtime.py
+python rete.py
+pytest -v
+
+Per la pagina web, sempre dalla cartella del progetto:
+python -m uvicorn api:app --port 8000
+
+Dopo il caricamento (35-70 secondi) la pagina è su `http://127.0.0.1:8000`
